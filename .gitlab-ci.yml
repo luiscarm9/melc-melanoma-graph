@@ -1,0 +1,23 @@
+stages:
+  - test
+  - smoke
+
+default:
+  image: python:3.11-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+before_script:
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+
+unit_tests:
+  stage: test
+  script:
+    - PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+pipeline_smoke_run:
+  stage: smoke
+  script:
+    - python3 scripts/run_experiments.py --config configs/default.yaml --image-size 128 --cells-per-sample 20 --epochs 15 --device cpu
