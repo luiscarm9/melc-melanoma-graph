@@ -103,12 +103,12 @@ def train_grand(
     np.random.seed(seed)
 
     dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    x = torch.from_numpy(np.asarray(features, dtype=np.float32)).to(dev)
-    y = torch.from_numpy(np.asarray(labels, dtype=np.int64)).to(dev)
+    x = torch.from_numpy(np.array(features, dtype=np.float32, copy=True)).to(dev)
+    y = torch.from_numpy(np.array(labels, dtype=np.int64, copy=True)).to(dev)
     norm_adj = normalize_adjacency(adjacency).to(dev)
 
-    tr_idx = torch.from_numpy(np.asarray(train_mask, dtype=bool)).to(dev)
-    va_idx = torch.from_numpy(np.asarray(val_mask, dtype=bool)).to(dev)
+    tr_idx = torch.from_numpy(np.array(train_mask, dtype=bool, copy=True)).to(dev)
+    va_idx = torch.from_numpy(np.array(val_mask, dtype=bool, copy=True)).to(dev)
 
     model = GRANDClassifier(
         in_features=x.size(1),
