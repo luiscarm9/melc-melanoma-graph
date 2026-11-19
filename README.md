@@ -1,10 +1,12 @@
 # MELC Melanoma Graph Classification
 
-Implementation of the cell-level melanoma classification pipeline for Multi-Epitope-Ligand Cartography (MELC) tissue samples using graph representations and Graph Random Neural Networks (GRAND).
+Public code release for the cell-level melanoma classification pipeline on Multi-Epitope-Ligand Cartography (MELC) tissue samples using graph representations and Graph Random Neural Networks (GRAND).
 
 **Paper:** *Employing Graph Representations for Cell-Level Characterization of Melanoma MELC Samples* (IEEE ISBI 2023)
 - IEEE Xplore: https://ieeexplore.ieee.org/document/10230519
 - DOI: `10.1109/ISBI53787.2023.10230519`
+
+> **Note:** This repository contains the public version of the experimental codebase prepared without clinical patient data or trained weights. Synthetic placeholder arrays are included so the full pipeline can be executed and verified end-to-end.
 
 ## Pipeline Overview
 
