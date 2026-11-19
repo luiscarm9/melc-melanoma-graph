@@ -1,0 +1,50 @@
+seed: 42
+
+dataset:
+  n_patients: 27
+  n_melanoma: 20
+  n_healthy: 7
+  min_stains: 80
+  max_stains: 85
+  pixel_size_um: 0.45
+  # Full MELC stain images are 2018x2018; use smaller dimensions for quick placeholder runs
+  image_size: 256
+  cells_per_sample: 40
+
+segmentation:
+  backend: "watershed"  # "cellpose" or "watershed"
+  nuclei_channel: 0
+  cellpose_model_type: "nuclei"
+  diameter: null
+
+graph:
+  n_neighbors: 10
+  feature_metric: "kendall"
+
+dim_reduction:
+  n_components: 8
+  umap_n_neighbors: 15
+  tsne_perplexity: 15.0
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.10
+  test_ratio: 0.20
+
+grand:
+  hidden_dim: 32
+  dropnode_rate: 0.45
+  order: 8
+  sample: 4
+  temperature: 0.5
+  lam: 1.0
+  dropout: 0.5
+  lr: 0.003
+  weight_decay: 0.0005
+  epochs: 2500
+  patience: 100
+
+hpo:
+  enabled: false
+  max_no_improve: 50
+  max_trials: 100

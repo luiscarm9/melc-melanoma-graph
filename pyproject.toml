@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "melc-melanoma-graph"
+version = "0.1.0"
+description = "Graph representations and GNN cell-level classification for melanoma MELC microscopy samples."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "scikit-image>=0.21",
+    "torch>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+full = [
+    "xgboost>=1.7",
+    "umap-learn>=0.5",
+    "cellpose>=2.2",
+    "scanpy>=1.9",
+    "squidpy>=1.2",
+    "optuna>=3.2",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
