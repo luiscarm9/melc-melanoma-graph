@@ -18,7 +18,7 @@ Implementation of the cell-level melanoma classification pipeline for Multi-Epit
 
 ## Data and Synthetic Input
 
-The clinical MELC dataset used in the paper consists of human skin tissue samples archived under ethics approval (Application no.: `43_18 B`) and cannot be shared publicly due to patient privacy and institutional data restrictions.
+The clinical MELC dataset used in the paper consists of human skin tissue samples archived under ethics approval (Application no.: `43_18 B`) and cannot be shared publicly due to patient privacy and institutional data restrictions. The original dataset and saved models can be made available upon request, subject to compliance with data privacy requirements and strictly for non-commercial research use.
 
 To make the repository runnable out of the box, `src/melc_graph/dummy_data.py` generates synthetic placeholder arrays matching the structure of the original cohort:
 - **27 cases**: 20 positive melanoma cases and 7 healthy tissue cases.
